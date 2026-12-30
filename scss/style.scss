@@ -1,0 +1,1216 @@
+@use "variable" as vars;
+@use "mixin" as mix;
+
+
+@font-face {
+    font-family: 'Yellowtail-Regular';
+    src: url('../fonts/Yellowtail-Regular.eot');
+    src: url('../fonts/Yellowtail-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/Yellowtail-Regular.woff2') format('woff2'),
+        url('../fonts/Yellowtail-Regular.woff') format('woff'),
+        url('../fonts/Yellowtail-Regular.ttf') format('truetype'),
+        url('../fonts/Yellowtail-Regular.svg#Yellowtail-Regular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Comfortaa-Regular';
+    src: url('../fonts/Comfortaa-Regular.eot');
+    src: url('../fonts/Comfortaa-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/Comfortaa-Regular.woff2') format('woff2'),
+        url('../fonts/Comfortaa-Regular.woff') format('woff'),
+        url('../fonts/Comfortaa-Regular.ttf') format('truetype'),
+        url('../fonts/Comfortaa-Regular.svg#Comfortaa-Regular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Comfortaa-Medium';
+    src: url('../fonts/Comfortaa-Medium.eot');
+    src: url('../fonts/Comfortaa-Medium.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/Comfortaa-Medium.woff2') format('woff2'),
+        url('../fonts/Comfortaa-Medium.woff') format('woff'),
+        url('../fonts/Comfortaa-Medium.ttf') format('truetype'),
+        url('../fonts/Comfortaa-Medium.svg#Comfortaa-Medium') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+
+
+*{
+	box-sizing:border-box;
+}
+
+body{
+	background:vars.$light-white;
+	margin: 0;
+}
+
+h1,h2,h3,h4,h5,h6,p{
+	margin: 0;
+}
+
+a{
+	text-decoration: none;
+}
+ul,ol{
+	margin: 0;
+	padding: 0;
+}
+
+img{
+	max-width: 100%;
+}
+.row{
+	max-width: 1223px;
+	margin: 0 auto;
+}
+input:focus{
+	outline: 0;
+}
+
+::placeholder{
+	color: vars.$black-color;
+}
+.container{
+	float: left;
+	width: 100%;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+.table{
+	display: table;
+	width: 100%;
+	height: 100%;
+	table-layout: fixed;
+}
+.table-cell{
+	display: table-cell;
+	vertical-align: middle;
+}
+
+/*menu css*/
+
+.mm-wrapper--opened .mobile-menu img{
+	&:first-child{
+    display: none;
+	}
+	&:last-child{
+		display: block;
+	}
+ }
+ .mobile-menu img{
+ 	&:last-child{
+    display: none;
+ 	}
+ }
+.mm-wrapper nav#menu{
+    display: none;
+}
+.mm-wrapper--opened nav#menu{
+    display: block;
+}
+.mm-menu a {
+    font-size: 25px;
+    line-height: 27px;
+    color: vars.$black-color;
+    font-family: "Comfortaa-Medium";
+    background: vars.$white-color;
+}
+div#mm-1{
+	background: vars.$white-color;
+	text-align: center;
+}
+.mm-menu a, .mm-menu a:active, .mm-menu a:hover, .mm-menu a:link, .mm-menu a:visited{
+	font-size: 16px;
+	line-height: 18px;
+	color: vars.$black-color;
+	font-family: "Comfortaa-Regular";
+	&:hover{
+		color: vars.$sky-blue;
+	}
+
+}
+
+header{
+	padding-top: 100px;
+	position: absolute;
+	z-index: 1;
+	background: url(../images/white.png) no-repeat center center;
+	height: 257px;
+	background-size: cover;
+	@include mix.breakpoint(hm){
+		padding-top: 40px;
+	}
+	.mobile-menu{
+	  	display: none;
+	  	@include mix.breakpoint(hm){
+	  		display: block;
+	  		position: absolute;
+            left: 10px;
+            top: 45px;
+            z-index: 99;
+            @include mix.breakpoint(cm){
+            	top: 5px;
+            }
+	  	}
+
+	  }
+	.row{
+		max-width: 1091px;
+		margin: 0 auto;
+	}
+
+	.logo{
+		text-align: center;
+
+		a{
+			display: inline-block;
+		}
+	}
+	nav{
+		padding-top: 4px;
+		@include mix.breakpoint(hm){
+			display: none;
+			h1{
+				display: block;
+			}
+		}
+
+		ul{
+			list-style: none;
+
+			li{
+				margin-left: 39px;
+				display: inline-block;
+				@include mix.breakpoint(sm){
+					margin-left: 20px;
+				}
+				@include mix.breakpoint(lg){
+					margin-left: 12px;
+				}
+
+				a{
+					@include mix.top(16px,18px,vars.$dark-black,'Comfortaa-Regular');
+					display: inline-block;
+					transition: 0.3s;
+					&:hover{
+						border-bottom: 2px solid vars.$black-color;
+					}
+				}
+				a.Wedding{
+					@include mix.top(49px,51px,vars.$dark-black,'Yellowtail-Regular');
+					display: inline-block;
+					&:hover{
+						border-bottom: 0;
+					}
+				}
+			}
+			.account {
+				display: inline-block;
+				text-align: center;
+				vertical-align: middle;
+				position: relative;
+				right: -140px;
+				@include mix.breakpoint(sm){
+					right: -15px;
+				}
+
+				h2{
+					@include mix.top(11px,13px,vars.$dark-black,'Comfortaa-Regular');
+				}
+				a{
+					@include mix.bottom;
+					display: inline-block;
+					margin-top: 9px;
+					transition: 0.3s;
+					&:hover{
+						background: vars.$sky-blue;
+					}
+				}
+			}
+		}
+	}
+
+}
+
+.banner-section{
+
+	.row{
+		height: 100%;
+	}
+	background: url(../images/banner.png) no-repeat center center;
+	background-size: cover;
+	height: 1140px;
+	position: relative;
+	&:after {
+    content: "";
+    position: absolute;
+    background-image: url(../images/shap.png);
+    height: 782px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 782px;
+    width: 427px;
+    right: 0;
+    bottom: 81px;
+    @include mix.breakpoint(hm){
+    	display: none;
+    }
+}
+
+	.banner-contact{
+		display: table-cell;
+		vertical-align: middle;
+		@include mix.breakpoint(hm){
+			text-align: center;
+			padding-top: 120px;
+			display: block;
+		}
+		h2{
+			@include mix.top(33px,38px,vars.$black-color,'Comfortaa-Medium');
+			max-width: 444px;
+			@include mix.breakpoint(hm){
+				max-width: 100%;
+			}
+		}
+		a{
+			@include mix.bottom(30px,32px,vars.$light-white,'Comfortaa-Regular',vars.$black-color,11px 44px,30px);
+			display: inline-block;;
+			margin-top: 13px;
+			transition: 0.3s;
+			@include mix.breakpoint(cm){
+				font-size: 21px;
+				line-height: 23px;
+			}
+			&:hover{
+				background: vars.$sky-blue;
+			}
+		}
+		p{
+			@include mix.top(12px,14px,vars.$black-color,'Comfortaa-Regular');
+			padding-top: 17px;
+			max-width: 346px;
+			@include mix.breakpoint(hm){
+				max-width: 100%;
+			}
+		}
+	}
+}
+
+.middle-section{
+	padding-top: 59px;
+	@include mix.breakpoint(hm){
+		padding-top: 40px;
+		padding-bottom: 40px;
+	}
+
+	.left-img{
+		background: url(../images/shap-1.png) no-repeat center center;
+		background-size: 100%;
+		height: 703px;
+		display: table-cell;
+		vertical-align: middle;
+		@include mix.breakpoint(hm){
+			display: block;
+			background: url(none) no-repeat center center;
+			height: auto;
+		}
+		img{
+			display: none;
+			@include mix.breakpoint(hm){
+				display: block;
+			}
+		}
+	}
+	.right-contact{
+		display: table-cell;
+		vertical-align: middle;
+		padding-left: 35px;
+		@include mix.breakpoint(hm){
+			display: block;
+			text-align: center;
+			padding-left: 0;
+		}
+
+		.right-max{
+			max-width: 286px;
+			@include mix.breakpoint(hm){
+				max-width: 100%;
+				padding-top: 20px;
+			}
+
+			h2{
+				@include mix.top(49px,51px,vars.$black-color,'Yellowtail-Regular');
+			}
+			h3{
+				@include mix.top(32px,39px,vars.$black-color,'Comfortaa-Medium');
+				padding-top: 14px;
+			}
+			p{
+				@include mix.top(12px,15px,vars.$black-color,'Comfortaa-Regular');
+				padding-top: 40px;
+				max-width: 253px;
+				@include mix.breakpoint(hm){
+					max-width: 100%;
+					padding-top: 20px;
+				}
+			}
+			a{
+				@include mix.bottom(24px,26px,vars.$white-color,'Comfortaa-Medium',vars.$black-color,7px 25px,30px);
+				transition: 0.3s;
+				display: inline-block;
+				margin-top: 23px;
+				@include mix.breakpoint(hm){
+					margin-top: 20px;
+				}
+				&:hover{
+					background: vars.$sky-blue;
+				}
+			}
+			p.lorem{
+				padding-top: 20px;
+				font-family: "Comfortaa-Medium";
+				max-width: 201px;
+				line-height: 20px;
+				text-decoration: underline;
+				@include mix.breakpoint(hm){
+					max-width: 100%;
+				}
+			}
+		}
+	}
+}
+
+.drop-section{
+	background: vars.$light-dark;
+	padding-top: 5px;
+	padding-left: 0;
+	padding-right: 0;
+	@include mix.breakpoint(hm){
+		padding-top: 40px;
+		padding-bottom: 0;
+
+	}
+
+	.left-image{
+		background: url(../images/shap2.png) no-repeat center center;
+		background-size: 100%;
+		height: 833px;
+		position: relative;
+		@include mix.breakpoint(hm){
+			background: url(none) no-repeat center center;
+			height: auto;
+		}
+		img{
+			display: none;
+			@include mix.breakpoint(hm){
+				display: block;
+				margin: 0 auto;
+			}
+		}
+
+		.log{
+			position: absolute;
+		    top: 180px;
+		    right: 0;
+		    img{
+		    	display: block;
+		    }
+		    @include mix.breakpoint(xs){
+		    	top: 180px;
+		    	left: 260px;
+		    }
+		    @include mix.breakpoint(lg){
+		    	left: 200px;
+		    	top: 240px;
+		    }
+		    @include mix.breakpoint(hm){
+		    	position: static;
+		    	text-align: center;
+		    	padding-top: 20px;
+		    }
+
+			p{
+				font-size: 15px;
+			    line-height: 23px;
+			    color: vars.$black-color;
+			    font-family: "Comfortaa-Medium";
+			    max-width: 231px;
+			    text-align: left;
+			    text-decoration: underline;
+			    @include mix.breakpoint(hm){
+			    	max-width: 100%;
+			    	margin: 0;
+			    	text-align: center;
+			    	padding-top: 20px;
+			    }
+			}
+		}
+	}
+	.right-content{
+		display: table-cell;
+		vertical-align: middle;
+		padding-left: 70px;
+		@include mix.breakpoint(sm){
+			padding-left: 50px;
+		}
+		@include mix.breakpoint(hm){
+			display: block;
+			padding-left: 0;
+			text-align: center;
+		}
+
+		.text-max{
+			max-width: 415px;
+			@include mix.breakpoint(hm){
+				max-width: 100%;
+			}
+
+			h2{
+				font-size: 33px;
+				line-height: 35px;
+				color: vars.$black-color;
+				font-family: "Comfortaa-Medium";
+				@include mix.breakpoint(lg){
+					font-size: 26px;
+					line-height: 28px;
+				}
+			}
+			select {
+    			max-width: 100%;
+    			width: 100%;
+    			background: vars.$light-white;
+    			border-radius: 30px;
+    			outline: 2px solid vars.$black-color;
+    			padding: 11px 20px;
+    			margin-top: 16px;
+    			font-size: 15px;
+    			line-height: 17px;
+    			color: vars.$black-color;
+    			font-family: "Comfortaa-Medium";
+    			appearance: none;
+				-webkit-appearance: none;
+				-moz-appearance: none;
+    			background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333333' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+    			background-repeat: no-repeat;
+  				background-position: right 12px center;
+  				background-size: 20px;
+
+  				option {
+			    background: vars.$light-dark;
+			}
+			}
+			a.options{
+				font-size: 30px;
+				line-height: 32px;
+				color: vars.$light-white;
+				font-family: "Comfortaa-Regular";
+				display: inline-block;
+				background: vars.$black-color;
+				padding: 6px 40px;
+				border-radius: 30px;
+				margin-top: 18px;
+				display: inline-block;
+				position: static;
+				transition: 0.3s;
+				@include mix.breakpoint(lg){
+					font-size: 21px;
+					line-height: 23px;
+				}
+				&:hover{
+					background: vars.$sky-blue;
+				}
+			}
+			a{
+				font-size: 30px;
+				line-height: 32px;
+				color: vars.$light-white;
+				font-family: "Comfortaa-Regular";
+				display: inline-block;
+				background: vars.$black-color;
+				padding: 11px 50px;
+				border-radius: 30px;
+				margin-top: 18px;
+				display: inline-block;
+			}
+			p{
+				font-size: 12px;
+				line-height: 14px;
+				color: vars.$black-color;
+				font-family: "Comfortaa-Regular";
+				max-width: 430px;
+				padding-top: 17px;
+				@include mix.breakpoint(hm){
+					max-width: 100%;
+				}
+			}
+			a{
+				font-size: 22px;
+				line-height: 24px;
+				color: vars.$black-color;
+				font-family: 'Comfortaa-Medium';
+				background: vars.$sky-blue;
+				display: inline-block;
+				padding: 16px 32px;
+				border-radius: 23px 23px 0 0;
+				position: relative;
+				top: 181px;
+			}
+		}
+	}
+}
+
+.wedding-section{
+	background: url(../images/wed.png) no-repeat center center;
+	background-size: cover;
+	height: 870px;
+	position: relative;
+
+
+	.center-text{
+		background: url(../images/sap.png) no-repeat center center;
+	    height: 466px;
+	    position: absolute;
+	    bottom: 0;
+	    right: 104px;
+	    width: 757px;
+	    @include mix.breakpoint(lg){
+	    	right: 10px;
+	    }
+
+	.center-max{
+		text-align: center;
+	    padding-top: 81px;
+	    padding-left: 238px;
+	    @include mix.breakpoint(cm){
+	    	padding-left: 38px;
+	    	padding-top: 21px;
+	    }
+		
+		h2{
+			font-size: 49px;
+			line-height: 51px;
+			color: vars.$black-color;
+			font-family: "Yellowtail-Regular";
+		}
+		h3{
+			font-size: 32px;
+			line-height: 34px;
+			color: vars.$black-color;
+			font-family: "Comfortaa-Medium";
+			padding-top: 9px;
+		}
+	}
+	}
+}
+
+.enjoy-section{
+	padding-top: 54px;
+
+	.enjoy-img{
+		display: table-cell;
+		vertical-align: middle;
+		@include mix.breakpoint(hm){
+			display: block;
+			text-align: center;
+		}
+
+		.img-table{
+			display: table-cell;
+			vertical-align: top;
+			position: relative;
+			bottom: -130px;
+			@include mix.breakpoint(hm){
+				display: block;
+				position: static;
+			}
+
+			img{
+				padding-top: 20px;
+			}
+		}
+
+		.img-tab{
+			display: table-cell;
+			vertical-align: bottom;
+			@include mix.breakpoint(hm){
+				display: block;
+			}
+
+			img{
+				padding-top: 20px;
+			}
+		}
+	}
+	.enjoy-text{
+		display: table-cell;
+		vertical-align: middle;
+		text-align: center;
+		@include mix.breakpoint(hm){
+			display: block;
+			padding-top: 20px;
+		}
+
+		h2{
+			font-size: 33px;
+			line-height: 39px;
+			color: vars.$black-color;
+			font-family: 'Comfortaa-Medium';
+
+			span{
+				display: block;
+			}
+		}
+		p{
+			font-size: 14px;
+			line-height: 16px;
+			color: vars.$black-color;
+			font-family: "Comfortaa-Medium";
+			padding-top: 16px;
+		}
+		a{
+			font-size: 30px;
+			line-height: 32px;
+			color: vars.$light-white;
+			font-family: "Comfortaa-Regular";
+			background: vars.$black-color;
+			display: inline-block;
+			padding: 12px 36px;
+			border-radius: 30px;
+			margin-top: 21px;
+			transition: 0.3s;
+			&:hover{
+				background: vars.$sky-blue;
+			}
+		}
+	}
+}
+
+.search-section{
+	padding-top: 160px;
+	padding-bottom: 30px;
+	@include mix.breakpoint(hm){
+		padding-top: 40px;
+		padding-bottom: 40px;
+	}
+
+	.flex{
+		display: flex;
+		justify-content: center;
+		position: relative;
+		z-index: 1;
+		@include mix.breakpoint(hm){
+		    flex-wrap: wrap;
+		    text-align: center;
+		    position: static;
+		    gap: 0;
+		}
+
+
+	.search{
+
+		h2{
+			font-size: 32px;
+			line-height: 34px;
+			color: vars.$black-color;
+			font-family: "Comfortaa-Medium";
+			position: relative;
+		    top: 290px;
+		    left: -68px;
+		    max-width: 471px;
+		    @include mix.breakpoint(xs){
+		    	top: 227px;
+		    	font-size: 28px;
+		    	line-height: 30px;
+		    	left: -6px;
+		    }
+		    @include mix.breakpoint(lg){
+		    	top: 500px;
+		    }
+		    @include mix.breakpoint(hm){
+		    	position: static;
+		    	max-width: 100%;
+		    }
+		}
+
+		img{
+			padding-left: 90px;
+			@include mix.breakpoint(xs){
+				padding-left: 155px;
+			}
+			@include mix.breakpoint(lg){
+				padding-left: 0;
+			}
+			@include mix.breakpoint(hm){
+				position: static;
+				padding-top: 20px;
+			}
+		}
+	}
+	.right-text{
+		padding-left: 35px;
+		max-width: 296px;
+		padding-top: 120px;
+		@include mix.breakpoint(hm){
+			max-width: 100%;
+			padding-top: 20px;
+			padding-left: 0;
+		}
+
+		p{
+			font-size: 12px;
+			line-height: 16px;
+			color: vars.$black-color;
+			font-family: "Comfortaa-Regular";
+			padding-top: 13px;
+		}
+		a{
+			font-size: 24px;
+			line-height: 26px;
+			color: vars.$white-color;
+			background: vars.$black-color;
+			padding: 6px 24px;
+			font-family: "Comfortaa-Medium";
+			border-radius: 30px;
+			display: inline-block;
+			margin-top: 15px;
+			transition: 0.3s;
+			&:hover{
+				background: vars.$sky-blue;
+			}
+		}
+		p.search{
+			text-decoration: underline;
+			line-height: 25px;
+			padding-top: 17px;
+		}
+	}
+	
+	}
+
+
+	}
+.background-section{
+	background: url(../images/image.png) no-repeat center center; 
+	background-size: cover;
+	height: 967px;
+	position: relative;
+	.row{
+		height: 100%;
+	}
+	&:before{
+		background: url(../images/white-1.png) no-repeat center center;
+		height: 373px;
+		position: absolute;
+		content: "";
+		background-size: cover;
+		top: -60px;
+		left: 0;
+		right: 0;
+		@include mix.breakpoint(hm){
+			position: static;
+		}
+	}
+
+	.heart-img{
+		display: table-cell;
+		vertical-align: middle;
+		text-align: center;
+		padding-top: 30px;
+    	padding-left: 70px;
+	}
+}
+
+.form-section{
+	padding-top: 96px;
+	padding-bottom: 48px;
+	@include mix.breakpoint(hm){
+		padding-top: 40px;
+		padding-bottom: 88px;
+	}
+
+	.left-text{
+		display: table-cell;
+		vertical-align: middle;
+		width: 50%;
+		padding-left: 148px;
+		@include mix.breakpoint(xs){
+			padding-left: 8px;
+		}
+		@include mix.breakpoint(hm){
+			display: block;
+			width: 100%;
+			text-align: center;
+		}
+
+		.left-max{
+			max-width: 498px;
+			@include mix.breakpoint(hm){
+				max-width: 100%;
+			}
+			h2{
+			font-size: 31px;
+			line-height: 38px;
+			color: vars.$black-color;
+			font-family: "Comfortaa-Medium";
+			@include mix.breakpoint(lg){
+				font-size: 21px;
+				line-height: 23px;
+			}
+		}
+		}
+	}
+	form{
+		max-width: 415px;
+		@include mix.breakpoint(hm){
+			max-width: 100%;
+		}
+	.form{
+		padding-top: 7px;
+		position: relative;
+
+		i.bi.bi-caret-down-fill {
+	    position: absolute;
+	    top: 40px;
+	    right: 20px;
+	    font-size: 25px;
+	    line-height: 27px;
+	    @include mix.breakpoint(xs){
+	    	right: 20px;
+	    }
+		}
+
+
+		input[type="text"]{
+		max-width: 100%;
+    	width: 100%;
+    	background: vars.$light-white;
+    	border-radius: 30px;
+    	outline: 2px solid vars.$black-color;
+    	padding: 16px 20px;
+    	margin-top: 18px;
+    	font-size: 15px;
+    	line-height: 17px;
+    	color: vars.$black-color;
+    	font-family: "Comfortaa-Medium";
+    	display: block;
+    	border: 0;
+    	@include mix.breakpoint(hm){
+    		max-width: 100%;
+    	}
+		}
+		input[type="email"]{
+		max-width: 415px;
+    	width: 100%;
+    	background: vars.$light-white;
+    	border-radius: 30px;
+    	outline: 2px solid vars.$black-color;
+    	padding: 16px 20px;
+    	margin-top: 18px;
+    	font-size: 15px;
+    	line-height: 17px;
+    	color: vars.$black-color;
+    	font-family: "Comfortaa-Medium";
+    	display: block;
+    	border: 0;
+    	@include mix.breakpoint(hm){
+    		max-width: 100%;
+    	}
+		}
+		input[type="submit"] {
+	    font-size: 30px;
+	    line-height: 32px;
+	    color: vars.$white-color;
+	    padding: 10px 150px;
+	    display: inline-block;
+	    text-align: center;
+	    font-family: 'Comfortaa-Regular';
+	    background: vars.$black-color;
+	    border: 0;
+	    transition: 0.3s;
+	    cursor: pointer;
+	    border-radius: 30px;
+	    margin-top: 7px;
+	    @include mix.breakpoint(lg){
+	    	padding: 10px 90px;
+	    }
+	    @include mix.breakpoint(cm){
+	    	padding: 10px 80px;
+	    }
+	    &:hover{
+	    	background: vars.$sky-blue;
+	    }
+ 	}
+	}
+
+	}
+	p{
+		font-size: 12px;
+		line-height: 14px;
+		color: vars.$black-color;
+		font-family: "Comfortaa-Regular";
+		max-width: 430px;
+		padding-top: 16px;
+		@include mix.breakpoint(hm){
+			max-width: 100%;
+		}
+	}
+	a{
+		font-size: 22px;
+	    line-height: 24px;
+	    color: #30302f;
+	    font-family: "Comfortaa-Medium";
+	    background: #a0c0c6;
+	    display: inline-block;
+	    padding: 15px 32px;
+	    border-radius: 23px 23px 0 0;
+	    position: relative;
+	    top: 220px;
+	    @include mix.breakpoint(sm){
+	    	top: 219px;
+	    }
+	    @include mix.breakpoint(lg){
+	    	top: 235px;
+	    }
+	    @include mix.breakpoint(hm){
+	    	top: 759px;
+	    }
+	    @include mix.breakpoint(md){
+	    	top: 595px;
+	    }
+	    @include mix.breakpoint(cm){
+	    	font-size: 20px;
+	    	line-height: 22px;
+	    	top: 410px;
+	    }
+}
+	.right-img{
+		background: url(../images/sign.png) no-repeat center center;
+		background-size: 100% 836px;
+		height: 836px;
+		margin-right: -24px;
+		@include mix.breakpoint(xs){
+			margin-right: -19px;
+		}
+        @include mix.breakpoint(hm){
+        	background: url(none) no-repeat center center;
+        	height: auto;
+        }
+        img{
+        	display: none;
+        	@include mix.breakpoint(hm){
+        		display: block;
+        	}
+        }
+	}
+}
+
+.footer-section{
+	padding-top: 160px;
+	background: vars.$light-dark;
+	padding-bottom: 107px;
+	@include mix.breakpoint(hm){
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+
+		.mrg{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 104px;
+			@include mix.breakpoint(lg){
+				gap: 74px;
+			}
+			@include mix.breakpoint(hm){
+				flex-wrap: wrap;
+				text-align: center;
+				gap: 20px;
+				justify-content: space-around;
+			}
+
+			.footer-bx{
+			
+				.logo{
+					a{
+						display: inline-block;
+						@include mix.breakpoint(hm){
+							padding-top: 20px;
+						}
+					}
+				}
+				ul{
+					list-style: none;
+					position: relative;
+					&:before{
+						position: absolute;
+						content: "";
+						right: -104px;
+						width: 3px;
+						background: vars.$dark-black;
+						height: 359px;
+
+					@include mix.breakpoint(xs){
+						right: -64px;
+					}
+					@include mix.breakpoint(hm){
+    					position: static;
+    				}
+					}
+    				
+
+				li{
+					a{
+						font-size: 16px;
+						line-height: 18px;
+						color: vars.$black-color;
+						font-family: "Comfortaa-Regular";
+						padding-top: 45px;
+						display: inline-block;
+						transition: 0.3s;
+						&:hover{
+							color: vars.$sky-blue;
+						}
+						@include mix.breakpoint(hm){
+							padding-top: 20px;
+						}
+
+					}
+				a.dest{
+					padding-top: 20px;
+			}
+		}
+	}
+				.footer-text{
+					padding-top: 78px;
+					@include mix.breakpoint(hm){
+						padding-top: 20px;
+					}
+
+					a{
+						font-size: 22px;
+						line-height: 24px;
+						color: vars.$white-color;
+						font-family: "Comfortaa-Regular";
+						background: vars.$black-color;
+						padding: 15px 46px;
+						display: inline-block;
+						border-radius: 30px;
+						margin: 0 0 0 80px;
+						transition: 0.3s;
+						@include mix.breakpoint(hm){
+							margin: 0;
+						}
+						&:hover{
+							background: vars.$sky-blue;
+						}
+					}
+
+					h2{
+						font-size: 11px;
+						line-height: 13px;
+						color: vars.$black-color;
+						font-family: "Comfortaa-Regular";
+						padding-top: 7px;
+						margin: 0 0 0 100px;
+						@include mix.breakpoint(hm){
+							margin: 0;
+							padding-top: 20px;
+						}
+					}
+					p{
+						font-size: 12px;
+						line-height: 14px;
+						color: vars.$black-color;
+						font-family: "Comfortaa-Regular";
+						text-align: left;
+						padding-top: 65px;
+						max-width: 360px;
+						@include mix.breakpoint(hm){
+							max-width: 100%;
+							padding-top: 20px;
+							text-align: center;
+						}
+					}
+				}
+
+				h3{
+					font-size: 31px;
+					line-height: 36px;
+					color: vars.$black-color;
+					font-family: "Comfortaa-Medium";
+				}
+				.form-text{
+					padding-top: 29px;
+					@include mix.breakpoint(hm){
+						padding-top: 20px;
+					}
+
+				input[type="email"]{
+				max-width: 415px;
+		    	width: 100%;
+		    	background: vars.$light-white;
+		    	border-radius: 30px;
+		    	outline: 2px solid vars.$black-color;
+		    	padding: 16px 20px;
+		    	font-size: 15px;
+		    	line-height: 17px;
+		    	color: vars.$black-color;
+		    	font-family: "Comfortaa-Medium";
+		    	display: block;
+		    	border: 0;
+		    	@include mix.breakpoint(xs){
+		    		max-width: 315px;
+		    	}
+		    	@include mix.breakpoint(hm){
+		    		max-width: 100%;
+		    	}
+				}
+
+				input[type="submit"] {
+			    font-size: 30px;
+			    line-height: 32px;
+			    color: vars.$white-color;
+			    padding: 10px 150px;
+			    display: inline-block;
+			    text-align: center;
+			    font-family: 'Comfortaa-Regular';
+			    background: vars.$black-color;
+			    border: 0;
+			    transition: 0.3s;
+			    cursor: pointer;
+			    border-radius: 30px;
+			    @include mix.breakpoint(xs){
+			    	padding: 10px 100px;
+			    }
+			    @include mix.breakpoint(lg){
+			    	padding: 10px 68px;
+			    }
+			    &:hover{
+			    	background: vars.$sky-blue;
+			    }
+
+				}
+			}
+			p{
+					font-size: 12px;
+					line-height: 14px;
+					color: vars.$black-color;
+					font-family: "Comfortaa-Regular";
+					max-width: 360px;
+					padding-top: 35px;
+					@include mix.breakpoint(hm){
+						max-width: 100%;
+						padding-top: 20px;
+					}
+				}
+		}
+	}
+}

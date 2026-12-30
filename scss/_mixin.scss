@@ -1,0 +1,56 @@
+@use "variable" as vars;
+
+
+@mixin top($fs:20px,$fl:22px,$color:vars.$black-color,$fm:'Comfortaa-Medium'){
+  font-size: $fs;
+  line-height: $fl;
+  color: $color;
+  font-family: $fm;
+}
+@mixin bottom($fn:20px,$lh:22px,$color:vars.$white-color,$fm:'Comfortaa-Medium',$back:vars.$black-color,$pa:15px 46px,$bo:30px){
+  font-size: $fn;
+  line-height: $lh;
+  color: $color;
+  font-family: $fm;
+  background: $back;
+  padding: $pa;
+  border-radius: $bo;
+}
+
+
+
+/* Breakpoint sizes */
+$screen-xs-max: 1223px;
+$screen-sm-max: 1024px;
+$screen-lg-max: 979px;
+$screen-hm-max: 767px;
+$screen-md-max: 639px;
+$screen-cm-max: 439px;
+$screen-pm-max: 320px;
+
+
+
+/* Create the mixin (usually in a separate .scss file) */
+@mixin breakpoint($media) {
+  @if $media == xs {
+    @media only screen and (max-width: $screen-xs-max) { @content; }
+  }
+  @else if $media == sm {
+    @media only screen and (max-width: $screen-sm-max) { @content; }
+  }
+  @else if $media == lg {
+    @media only screen and (max-width: $screen-lg-max) { @content; }
+  }
+  @else if $media == hm {
+    @media only screen and (max-width: $screen-hm-max) { @content; }
+  }
+  @else if $media == md {
+    @media only screen and (max-width: $screen-md-max) { @content; }
+  }
+  @else if $media == cm {
+    @media only screen and (max-width: $screen-cm-max) { @content; }
+  }
+  @else if $media == pm {
+    @media only screen and (max-width: $screen-pm-max) { @content; }
+  }
+}
